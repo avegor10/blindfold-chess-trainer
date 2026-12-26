@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { Button, Panel } from './components/ui'
 import { useI18n } from './i18n/context'
 import type { Lang, Tab } from './types'
@@ -73,13 +74,25 @@ export default function App() {
       </header>
 
       <main className="flex-1 py-2">
-        <Suspense fallback={<p className="text-muted">…</p>}>
-          {tab === 'home' && <Home onOpen={open} />}
-          {tab === 'coordinates' && <CoordinatesTrainer />}
-          {tab === 'tracking' && <PieceTracking />}
-          {tab === 'blindfold' && <BlindfoldGame />}
-          {tab === 'roadmap' && <Roadmap onOpen={open} />}
-        </Suspense>
+        <ErrorBoundary
+          key={tab}
+          fallback={
+            <Panel className="flex flex-col items-start gap-3">
+              <p role="alert">{t('common.loadError')}</p>
+              <Button variant="primary" onClick={() => window.location.reload()}>
+                {t('common.reload')}
+              </Button>
+            </Panel>
+          }
+        >
+          <Suspense fallback={<p className="text-muted">…</p>}>
+            {tab === 'home' && <Home onOpen={open} />}
+            {tab === 'coordinates' && <CoordinatesTrainer />}
+            {tab === 'tracking' && <PieceTracking />}
+            {tab === 'blindfold' && <BlindfoldGame />}
+            {tab === 'roadmap' && <Roadmap onOpen={open} />}
+          </Suspense>
+        </ErrorBoundary>
       </main>
 
       <footer className="py-4 text-xs text-muted">{t('footer.engine')}</footer>
