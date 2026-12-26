@@ -31,7 +31,8 @@ export interface Engine {
   dispose: () => void
 }
 
-const HANDSHAKE_TIMEOUT = 60_000
+// covers the first download of the ~1.8 MB engine on a slow connection
+const HANDSHAKE_TIMEOUT = 300_000
 const SEARCH_TIMEOUT = 20_000
 const MIN_DELAY = 400
 

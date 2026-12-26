@@ -59,7 +59,7 @@ describe('createEngine', () => {
     const onError = vi.fn()
     const engine = createEngine(() => fakeWorker().worker, { onError })
     const rejected = expect(engine.getMove(START, 6)).rejects.toThrow('did not start')
-    await vi.advanceTimersByTimeAsync(60_000)
+    await vi.advanceTimersByTimeAsync(300_000)
     await rejected
     expect(onError).toHaveBeenCalledOnce()
     await expect(engine.getMove(START, 6)).rejects.toThrow('did not start')
